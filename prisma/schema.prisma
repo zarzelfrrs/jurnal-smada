@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessions  Session[]
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Article {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  content     String
+  excerpt     String?
+  thumbnail   String?
+  category    String    @default("Umum")
+  tags        String    @default("[]")
+  author      String    @default("Tim Redaksi")
+  status      String    @default("draft")
+  views       Int       @default(0)
+  readTime    Int       @default(1)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model GalleryItem {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  fileUrl     String
+  fileType    String   @default("image")
+  thumbnail   String?
+  category    String   @default("Umum")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Division {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  order       Int      @default(0)
+  members     Member[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Member {
+  id          String    @id @default(cuid())
+  name        String
+  position    String
+  grade       String?
+  divisionId  String?
+  division    Division? @relation(fields: [divisionId], references: [id])
+  photo       String?
+  bio         String?
+  motivation  String?
+  instagram   String?
+  tiktok      String?
+  email       String?
+  whatsapp    String?
+  order       Int      @default(0)
+  isLeader    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Announcement {
+  id        String   @id @default(cuid())
+  title     String
+  content   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  count     Int      @default(1)
+  date      String
+  createdAt DateTime @default(now())
+}
+
+model SiteSettings {
+  id              String   @id @default(cuid())
+  siteName        String   @default("Jurnal SMADA")
+  siteDescription String   @default("Portal Jurnalistik SMA Negeri 2 Pekalongan")
+  logoUrl         String?
+  instagramUrl    String?
+  youtubeUrl      String?
+  tiktokUrl       String?
+  emailContact    String?
+  aboutText       String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}

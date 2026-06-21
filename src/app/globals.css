@@ -1,0 +1,109 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252;
+    --foreground: 15 23 42;
+    --brand: 29 78 216;
+    --brand-light: 219 234 254;
+  }
+
+  .dark {
+    --background: 10 17 32;
+    --foreground: 226 232 240;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-white/20 dark:border-slate-700/50;
+  }
+
+  .card {
+    @apply bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800;
+  }
+
+  .btn-primary {
+    @apply bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-blue-700/25 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+  }
+
+  .input {
+    @apply w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/50 focus:border-blue-600 transition-all duration-200;
+  }
+
+  .label {
+    @apply text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block;
+  }
+
+  .skeleton {
+    @apply bg-slate-200 dark:bg-slate-800 rounded-lg animate-pulse;
+  }
+}
+
+@layer utilities {
+  .reading-progress {
+    background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+    height: 3px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    transition: width 0.1s ease;
+  }
+
+  .prose-custom {
+    @apply prose prose-slate dark:prose-invert max-w-none;
+    @apply prose-headings:font-display prose-headings:font-bold;
+    @apply prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline;
+    @apply prose-img:rounded-2xl prose-img:shadow-lg;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-700 to-blue-500 bg-clip-text text-transparent;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      #0f172a 0%,
+      #1e3a8a 40%,
+      #1d4ed8 70%,
+      #2563eb 100%
+    );
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.06) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
